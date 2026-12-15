@@ -5,7 +5,12 @@ bai_xe = []
 # mỗi xe: {"bien_so": ..., "loai": ..., "gio_vao": ...}
 
 
+git commit -m "feat(gui-xe): cai dat logic them xe vao bai va kiem tra dieu kien"
+
+
 def gui_xe(bien_so, loai, gio_vao):
+    if not (0 <= gio_vao <= 23):
+        return False
     if len(bai_xe) >= SUC_CHUA:
         return False
     if loai not in GIA_CO_BAN:
@@ -21,12 +26,14 @@ def gui_xe(bien_so, loai, gio_vao):
     return True
 
 
-def xem_bai_xe():
-    pass
-
-
 def lay_xe(bien_so, gio_ra):
-    pass
+    if not (0 <= gio_ra <= 23):
+        return False
+    for i, xe in enumerate(bai_xe):
+        if xe["bien_so"] == bien_so:
+            bai_xe.pop(i)
+            return True
+    return False
 
 
 if __name__ == "__main__":
